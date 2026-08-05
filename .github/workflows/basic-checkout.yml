@@ -16,8 +16,11 @@ jobs:
       # Step 1: Checkout the repository
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 'latest'   # pulls the newest stable release
+          node-version: 'latest' 
 
       - name: Verify Node version
         run: node --version
