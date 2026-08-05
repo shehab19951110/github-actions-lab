@@ -9,10 +9,31 @@ on:
 jobs:
   basic-checkout:
     runs-on: ubuntu-latest
+    env:
+      CUSTOM_MESSAGE: "Hello from GitHub Actions!"
+
     steps:
       # Step 1: Checkout the repository
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          node-version: 'latest'   # pulls the newest stable release
+
+      - name: Verify Node version
+        run: node --version
+
+      - name: Current Date and disk space
+        run: date && df -h && free -m
+
+      - name: Current Date and disk space other way
+        run: |
+          date
+          df -h
+          free -m
+
+      - name: Display custom message
+        run: echo "$CUSTOM_MESSAGE"
+
 
       # Step 2: List repository contents
       - name: List files
@@ -31,3 +52,7 @@ jobs:
           echo "Node version: $(node --version)"
           echo "Python version: $(python --version)"
           echo "Git version: $(git --version)"
+
+      - name: Conditional step
+        if: github.event_name == 'push'
+        run: echo "This was triggered by a push event"
